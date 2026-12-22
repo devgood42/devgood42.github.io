@@ -445,6 +445,15 @@
             .lightbox-btn.prev { left: 0.75rem; }
             .lightbox-btn.next { right: 0.75rem; }
         }
+        .case-study > div + div { margin-top: 0.65rem; }
+        .case-study dt { font-size: 0.8rem; font-weight: 800; }
+        .case-study dd { margin-top: 0.15rem; font-size: 0.875rem; line-height: 1.55; color: #404040; }
+        .tech-highlights { max-width: 32rem; }
+        .tech-label { font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.7; }
+        @media (min-width: 1024px) and (max-height: 760px) {
+            .magazine-container { height: auto; overflow-y: visible; scroll-snap-type: none; }
+            .magazine-container > section { height: auto; padding: 6rem 0 3rem; }
+        }
     </style>
 </head>
 <body>
@@ -470,17 +479,18 @@
                     <div class="glan-tag fade-up" style="background-color: #1f6f4e;">Zettelkasten</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">memone</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        쏟아내면, 잇는 건 맡기세요.<br>
-                        내 노트로 답하는 제텔카스텐 AI 메모.
+                        긴 메모를 작은 노트로 나누고 연결해, 쌓인 기록을 다시 찾고 활용하는 AI 메모 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2">
                         <a href="https://apps.apple.com/kr/app/memone/id6795126864" target="_blank" class="btn-explorer">APP STORE →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">쏟아낸 글을 AI가 원자 노트로 쪼개 자동 연결</div>
-                        <div class="feature-item">내 노트를 직접 읽고 답하는 대화형 에이전트</div>
-                        <div class="feature-item">서버 없는 로컬 저장 · 내 AI 키(BYOK)로 직접 호출</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>노트 처리</dt><dd>긴 메모를 AI로 원자 노트 단위로 분리하고, 관련 노트를 자동으로 연결했습니다.</dd></div>
+                            <div><dt>노트 기반 응답</dt><dd>대화형 에이전트가 저장된 노트를 읽어 질문에 답하도록 구현했습니다.</dd></div>
+                            <div><dt>저장과 호출</dt><dd>노트는 기기에 저장하고, 사용자가 등록한 API 키로 앱에서 AI API를 직접 호출합니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -490,7 +500,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block border border-emerald-100">
                         <img src="assets/images/memone-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -507,17 +517,18 @@
                     <div class="glan-tag fade-up" style="background-color: #050a12;">Compass</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">북극성</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        바쁜 일상 속에서 흐려진 나의 방향.<br>
-                        북극성을 기준으로 오늘의 작은 실행까지 이어보는 수첩.
+                        장기 목표를 세우고 오늘 할 일까지 연결하는 실행 계획 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2">
                         <a href="https://apps.apple.com/app/id6785026882" target="_blank" class="btn-explorer">APP STORE →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">온보딩 답변 기반 북극성 및 목표 초안 생성</div>
-                        <div class="feature-item">연간, 월간, 주간, 오늘 실행을 잇는 항로 구조</div>
-                        <div class="feature-item">SQLite 기반 로컬 저장과 캘린더 방향감 기록</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>초안 생성</dt><dd>온보딩 답변을 바탕으로 장기 방향과 목표의 초안을 생성합니다.</dd></div>
+                            <div><dt>목표 구조</dt><dd>연간 목표, 월간 계획, 주간 계획, 오늘의 실행을 단계별로 연결했습니다.</dd></div>
+                            <div><dt>데이터 저장</dt><dd>SQLite로 계획과 기록을 기기에 저장하고, 캘린더에서 날짜별로 돌아볼 수 있도록 구현했습니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -527,7 +538,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block border border-zinc-200">
                         <img src="assets/images/trueNorth-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -544,17 +555,18 @@
                     <div class="glan-tag fade-up" style="background-color: #0b0a08;">Photo</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">HaruColor</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        매일 도착하는 오늘의 색.<br>
-                        일상 속 비슷한 색을 찾아 모으는 작은 암실.
+                        매일 제시되는 색을 사진 속에서 찾고, 결과를 이미지로 모으는 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2">
                         <a href="https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%BB%AC%EB%9F%AC/id6773029831" target="_blank" class="btn-explorer">APP STORE →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">오늘의 색상과 한마디를 제공하는 로컬 팔레트</div>
-                        <div class="feature-item">사진별 색상 유사도 계산과 컬러 피드백</div>
-                        <div class="feature-item">3x3 액자형 콜라주 생성 및 저장</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>입력 데이터</dt><dd>앱에 포함한 팔레트에서 오늘의 기준색과 함께 보여줄 문구를 제공합니다.</dd></div>
+                            <div><dt>색상 처리</dt><dd>사진의 색과 기준색 사이의 유사도를 계산하고, 비교 결과를 화면 피드백으로 연결했습니다.</dd></div>
+                            <div><dt>이미지 생성</dt><dd>모아 둔 사진을 3×3 레이아웃에 합성해 한 장의 이미지로 저장합니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -564,7 +576,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block border border-zinc-200">
                         <img src="assets/images/harucolor-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -581,17 +593,18 @@
                     <div class="glan-tag fade-up" style="background-color: #e11d48;">Lifestyle</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">ooring</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        함께 사는 우리를 위한 가사 알림.<br>
-                        쓰담쓰담으로 전하는 따뜻한 고마움.
+                        함께 사는 사람들이 집안일 완료를 공유하고 서로에게 고마움을 전하는 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2">
                         <a href="https://apps.apple.com/kr/app/%EC%9A%B0%EB%A7%81/id6764290501" target="_blank" class="btn-explorer">APP STORE →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">로그인 없이 UUID + 닉네임으로 식별</div>
-                        <div class="feature-item">FCM 푸시 알림 (완료 → 쓰담쓰담 루프)</div>
-                        <div class="feature-item">초대 코드 기반 공간 공유 시스템</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>사용자 식별</dt><dd>UUID로 구성원을 구분하고 닉네임을 표시해, 가입 절차 없이 참여할 수 있게 했습니다.</dd></div>
+                            <div><dt>공유 공간</dt><dd>초대 코드로 같은 공간에 합류해 구성원과 가사 완료 내역을 공유합니다.</dd></div>
+                            <div><dt>이벤트 알림</dt><dd>가사 완료와 ‘쓰담쓰담’ 응답을 Firebase Cloud Messaging(FCM) 푸시로 전달합니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -601,7 +614,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block border border-rose-100">
                         <img src="assets/images/ooring-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -619,18 +632,19 @@
                     <div class="glan-tag fade-up" style="background-color: #4f46e5;">Lifestyle</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">Re:Post</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        기록, 그 이상의 가치.<br>
-                        나의 하루를 다시 보는 시간.
+                        같은 날짜에 쓴 과거 일기를 다시 볼 수 있는 오프라인 일기 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2 flex flex-col sm:flex-row gap-3">
                         <a href="https://apps.apple.com/kr/app/re-post/id6761127967" target="_blank" class="btn-explorer justify-center">APP STORE →</a>
                         <a href="https://play.google.com/store/apps/details?id=com.good42.repost" target="_blank" class="btn-explorer justify-center">GOOGLE PLAY →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">SQLite 기반 오프라인 영구 저장</div>
-                        <div class="feature-item">연간 히트맵 및 태그 데이터 시각화</div>
-                        <div class="feature-item">생체 인증 및 로컬 데이터 백업 지원</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>오프라인 저장</dt><dd>일기를 SQLite에 저장해 네트워크 연결 없이도 작성하고 열람할 수 있게 했습니다.</dd></div>
+                            <div><dt>기록 시각화</dt><dd>일별 작성 내역을 연간 히트맵으로 표시하고, 태그별 기록을 그래프로 보여줍니다.</dd></div>
+                            <div><dt>보호와 백업</dt><dd>생체 인증으로 앱 열람을 보호하고, 로컬 백업으로 일기 데이터를 별도로 보관할 수 있게 했습니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -640,7 +654,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block border border-indigo-100">
                         <img src="assets/images/report.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -658,18 +672,19 @@
                     <div class="glan-tag fade-up" style="background-color: #2e7d32;">Sports</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">Scoreboard</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        경기의 열기를 어디서나 함께.<br>
-                        실시간 공유 점수판.
+                        현장에서 입력한 경기 점수를 다른 기기에서도 확인할 수 있는 공유 점수판입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2 flex flex-col sm:flex-row gap-3">
                         <a href="https://apps.apple.com/kr/app/scoreboard-live-share/id6760231692" target="_blank" class="btn-explorer justify-center">APP STORE →</a>
                         <a href="https://play.google.com/store/apps/details?id=com.good42.scoreboard" target="_blank" class="btn-explorer justify-center">GOOGLE PLAY →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">Firebase 실시간 데이터 동기화</div>
-                        <div class="feature-item">경기 점수 및 세트 스코어 관리</div>
-                        <div class="feature-item">팀 정보 커스텀 및 다양한 보드 테마 지원</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>동기화</dt><dd>입력 기기에서 바꾼 경기 상태를 Firebase로 동기화해 관전 화면에도 실시간으로 반영했습니다.</dd></div>
+                            <div><dt>경기 상태</dt><dd>현재 세트의 점수와 세트 스코어를 구분해, 경기 진행 과정과 누적 결과를 함께 표시합니다.</dd></div>
+                            <div><dt>표시 설정</dt><dd>팀 이름 등 팀 정보와 보드 테마를 경기 상황에 맞게 바꿀 수 있도록 구현했습니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -679,7 +694,7 @@
                         </div>
                     </div>
                     <div class="flex justify-end lg:justify-start">
-                        <div class="scroll-hint">Explore the spread</div>
+                        <div class="scroll-hint">앱 화면 둘러보기</div>
                     </div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block">
                         <img src="assets/images/scoreboard-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
@@ -696,18 +711,19 @@
                     <div class="glan-tag fade-up">Productivity</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif italic">Pomotime</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        집중을 위한 가장 심플하고 따뜻한 도구.<br>
-                        뽀모도로 테크닉을 당신의 책상 위로.
+                        집중과 휴식 시간을 번갈아 관리하는 iOS·Android 타이머입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2 flex flex-col sm:flex-row gap-3">
                         <a href="https://apps.apple.com/kr/app/pomotime-focus-timer/id6758915328" target="_blank" class="btn-explorer justify-center">APP STORE →</a>
                         <a href="https://play.google.com/store/apps/details?id=com.good42.pomotime" target="_blank" class="btn-explorer justify-center">GOOGLE PLAY →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">집중을 위한 미니멀 뽀모도로 타이머</div>
-                        <div class="feature-item">백그라운드 푸시 알림</div>
-                        <div class="feature-item">깔끔하고 직관적인 UI/UX</div>
+                        <h3 class="tech-label">설계와 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>모바일 구현</dt><dd>React Native와 Expo를 사용해 두 플랫폼에 집중·휴식 타이머를 구현했습니다.</dd></div>
+                            <div><dt>타이머 흐름</dt><dd>집중과 휴식을 별도 구간으로 다뤄 현재 단계와 남은 시간을 화면에 표시합니다.</dd></div>
+                            <div><dt>종료 알림</dt><dd>앱이 백그라운드에 있을 때도 타이머 종료를 알림으로 확인할 수 있도록 구현했습니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -716,7 +732,7 @@
                             <!-- Injected by JS -->
                         </div>
                     </div>
-                    <div class="scroll-hint">Explore the spread</div>
+                    <div class="scroll-hint">앱 화면 둘러보기</div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block">
                         <img src="assets/images/pomotime-icon.png" class="w-16 h-16 rounded-2xl " alt="Icon">
                     </div>
@@ -732,17 +748,18 @@
                     <div class="glan-tag fade-up" style="background-color: #1976d2;">Social</div>
                     <h2 class="cover-title fade-up fade-delay-1 serif">공유일기</h2>
                     <p class="text-xl max-w-md fade-up fade-delay-2 leading-relaxed opacity-80 text-black">
-                        소중한 사람과 함께 쓰는 일기.<br>
-                        우리의 오늘을 기록으로 엮다.
+                        초대받은 사람들과 일기와 사진을 나누고 댓글로 대화하는 iOS 앱입니다.
                     </p>
                     <div class="pt-8 fade-up fade-delay-2">
                         <a href="https://apps.apple.com/kr/app/%EA%B3%B5%EC%9C%A0%EC%9D%BC%EA%B8%B0/id6474495000" target="_blank" class="btn-explorer">VIEW ON APP STORE →</a>
                     </div>
                     <div class="tech-highlights fade-up fade-delay-2">
-                        <span class="tech-label">Technical Spread</span>
-                        <div class="feature-item">함께 쓰는 클라우드 공유 일기</div>
-                        <div class="feature-item">이미지 업로드 및 댓글 알림</div>
-                        <div class="feature-item">가족, 연인을 위한 프라이빗 소셜 공간</div>
+                        <h3 class="tech-label">담당 역할과 구현</h3>
+                        <dl class="case-study">
+                            <div><dt>역할</dt><dd>팀장으로 기획부터 출시까지 진행을 맡고, 홈·온보딩·알림·댓글 등 주요 iOS 화면을 개발했습니다.</dd></div>
+                            <div><dt>UI 구현</dt><dd>버튼, 시트, 스켈레톤, 내비게이션 바를 공통 컴포넌트로 만들어 여러 화면에서 재사용했습니다.</dd></div>
+                            <div><dt>출시 후 개선</dt><dd>QR 초대, 화면 잠금, 댓글·답글, 푸시 알림을 개선했습니다.</dd></div>
+                        </dl>
                     </div>
                 </div>
                 <div class="w-full lg:w-7/12 xl:w-2/3 relative fade-up fade-delay-1">
@@ -751,7 +768,7 @@
                             <!-- Injected by JS -->
                         </div>
                     </div>
-                    <div class="scroll-hint">Explore the spread</div>
+                    <div class="scroll-hint">앱 화면 둘러보기</div>
                     <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block">
                         <img src="assets/images/diary-icon.png" class="w-16 h-16 rounded-2xl" alt="Icon">
                     </div>
@@ -764,8 +781,7 @@
             <div class="text-center space-y-6">
                 <h2 class="serif italic text-4xl">Good42.</h2>
                 <p class="text-sm md:text-base opacity-70 max-w-xl mx-auto leading-relaxed px-6">
-                    매달 일상의 불편함을 정의하고, 매월 제품을 런칭하는 목표로<br class="hidden lg:block">
-                    2026년 새롭게 시작한 개인 프로젝트입니다.
+                    Monthly Good42는 일상에서 발견한 문제를 매달 앱으로 만들어 출시하는 개인 프로젝트입니다. 각 앱의 설계와 구현을 실제 화면과 함께 정리했습니다.
                 </p>
                 <p class="opacity-30 text-[10px] tracking-[0.3em] uppercase">Monthly Edition 2026</p>
                 <div class="pt-8">
