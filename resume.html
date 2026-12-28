@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>신인호 — 이력서</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --subtle: #f7f7f5;
+      --ink: #141413;
+      --text: #3a3a37;
+      --muted: #767672;
+      --line: #e4e4e0;
+      --line-strong: #141413;
+      --outer: #ecece8;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--outer);
+      color: var(--ink);
+      font-size: 9pt;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 18px auto;
+      padding: 14.5mm 16mm 12mm;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: #b8b8b2;
+      text-underline-offset: 0.18em;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .page { margin: 0; }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .role {
+      font-size: 9.8pt;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .contacts {
+      text-align: right;
+      font-size: 8.1pt;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .summary {
+      font-size: 8.7pt;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .summary strong { color: var(--ink); font-weight: 600; }
+
+    .skills-box {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0;
+      margin-bottom: 17px;
+    }
+    .skills {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      row-gap: 4.5px;
+      column-gap: 12px;
+      font-size: 8pt;
+      line-height: 1.46;
+    }
+    .skills dt { font-weight: 600; color: var(--ink); }
+    .skills dd { color: var(--text); }
+
+    section { margin-bottom: 24px; }
+    section:last-of-type { margin-bottom: 0; }
+    h2 {
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 4px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h2 span {
+      font-size: 7.6pt;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 16px;
+      padding-bottom: 11px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+    .side {
+      font-size: 7.8pt;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .side-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 1.5px;
+    }
+    .side .num {
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .side a {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 7.5pt;
+    }
+
+    .main-head {
+      font-size: 8.7pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 3.5px;
+      margin-bottom: 5px;
+    }
+    .points li {
+      position: relative;
+      padding-left: 9px;
+      font-size: 8.15pt;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .points li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+    .points strong { color: var(--ink); font-weight: 600; }
+
+    .stack {
+      font-size: 7.35pt;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 7.45pt;
+      background: var(--subtle);
+      padding: 0.5px 3px;
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    .app-rows {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      margin: 5px 0 7px;
+    }
+    .app-row {
+      background: var(--subtle);
+      padding: 5.5px 8.5px;
+      border-radius: 3px;
+      font-size: 7.65pt;
+      color: var(--text);
+      line-height: 1.42;
+    }
+    .app-row strong { color: var(--ink); font-weight: 600; }
+    .app-row .meta { color: var(--muted); font-size: 7.15pt; }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .plain-list {
+      list-style: none;
+      font-size: 7.85pt;
+      color: var(--text);
+    }
+    .plain-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .plain-list li:last-child { border-bottom: none; }
+    .plain-list strong { color: var(--ink); font-weight: 600; }
+    .plain-list .sub-detail {
+      display: block;
+      font-size: 7.1pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .plain-list .dt {
+      color: var(--muted);
+      font-size: 7.3pt;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <main class="page">
+    <div class="content">
+      <header>
+        <div>
+          <h1>신인호</h1>
+          <div class="role">Frontend Engineer</div>
+        </div>
+        <div class="contacts">
+          <div><a href="mailto:dev.good42@gmail.com">dev.good42@gmail.com</a></div>
+          <div><a href="https://github.com/42inshin" target="_blank" rel="noopener noreferrer">github.com/42inshin</a></div>
+          <div><a href="https://devgood42.github.io/portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
+        </div>
+      </header>
+
+      <p class="summary">
+        <strong>반복되는 불편을 찾아 제품과 도구로 해결하는 프론트엔드 엔지니어입니다.</strong>
+        사내 시스템과 B2C 웹 서비스에서 개발과 운영을 모두 경험했고, 웹과 모바일 앱을 기획부터 출시까지 만들어 왔습니다.
+        화면 구현에 그치지 않고 비동기와 캐싱으로 데이터가 어긋나는 원인을 찾아 고치며, Claude Code와 Codex 같은 AI 도구를 활용해 빠르게 만들고 검증합니다.
+      </p>
+
+
+      <section>
+        <h2>경력 <span>2025 – 2026</span></h2>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">HYBE</div>
+            <div>서비스전략팀 · 파견직</div>
+            <div class="num">2026.05 – 2026.09</div>
+          </div>
+          <div>
+            <div class="main-head">B2C 웹 서비스·오디션 플랫폼 PM·QA·운영 및 내부 효율화 도구 개발</div>
+            <ul class="points">
+              <li><strong>오디션 CS 탐색 Chrome Extension 개발:</strong> 8개 이상 레이블을 일일이 수동 검색하던 구조(최대 64회 동작)를 이메일 1회 통합 조회·시간순 정렬·지원번호 원클릭 복사로 단축. 보안 승인 후 서비스개발팀 저장소에서 팀 공용 도구로 운영.</li>
+              <li><strong>빅히트뮤직 디스코그래피 내부화 검증 (2회):</strong> 어드민 JSON API(섹션·에셋 노출 제어)를 연동해 외주 제작하던 음반 페이지를 Claude AI로 직접 구현하며 내재화 가능성 검증.</li>
+              <li><strong>웹 서비스 운영 및 사전 QA:</strong> 8개 이상 레이블 오디션 전 주기, 기업(Next.js)·레이블 홈페이지(메타태그·OG 관리 포함), 권한별 어드민, 아티스트 보호 제보 시스템 운영. 개발 환경 DevTools로 CSS·구현 누락을 배포 전 검출해 Jira로 협업.</li>
+            </ul>
+            <div class="stack">Chrome Extension / JavaScript / Claude AI / Next.js (운영) / Jira / Confluence / Slack / Figma</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">Smilegate</div>
+            <div>인사시스템팀 · 인턴</div>
+            <div class="num">2025.04 – 2025.10</div>
+          </div>
+          <div>
+            <div class="main-head">사내 인사·근태·총무 시스템 리뉴얼 및 이벤트(추첨) 서비스 신규 개발</div>
+            <ul class="points">
+              <li><strong>대용량 이미지 캐싱:</strong> 이벤트 상세 페이지에 TanStack Query + Blob URL 기반 세션 캐싱을 적용해 변경 시에만 재요청하고, URL 이탈·브라우저 종료 시 캐시를 해제하도록 구현.</li>
+              <li><strong>RealGrid 동적 컬럼 제어:</strong> 기존 외주 공통 코드의 제약을 공식 문서로 분석·해결하고, 추첨 방식(랜덤/선착순/수기)과 마스터 설정에 따른 동적 컬럼 렌더링을 클라이언트·백오피스에 구현.</li>
+              <li><strong>레거시 최적화·UX·다국어:</strong> <code>forEach</code> 루프 내부 중복 연산을 분리해 리렌더링을 줄이고, 예약·근태 화면의 PC/모바일 UX 불일치를 선제 수정했으며 한·영 다국어(<code>i18next</code>)를 직접 적용.</li>
+              <li><strong>타 팀 FE 코드 리뷰·설계 조율:</strong> RealGrid 활용법, 공통/도메인 컴포넌트 배치, 외주 코드에서 남발된 Zustand의 <em>코드 일관성 vs 로컬 상태 최소화</em> 트레이드오프 논의.</li>
+            </ul>
+            <div class="stack">React / TypeScript / Zustand / TanStack Query / RealGrid / MUI / i18next / Vite / Axios / styled-components</div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>주요 프로젝트 <span>2022 – 2026</span></h2>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">월간 신인호</div>
+            <div>1인 프로젝트</div>
+            <div class="num">2026.02 – 진행 중</div>
+            <div>총 7개 앱 출시</div>
+            <div><a href="https://devgood42.github.io/" target="_blank" rel="noopener noreferrer">웹사이트</a></div>
+            <div><a href="https://apps.apple.com/kr/developer/inho-shin/id1765633384" target="_blank" rel="noopener noreferrer">App Store 전체 보기</a></div>
+          </div>
+          <div>
+            <div class="main-head">AI(Claude Code, Codex, Gemini, Paperclip)를 활용해 일상의 불편을 해결하는 모바일 앱 7개를 기획부터 iOS/Android 출시까지 진행한 1인 프로젝트</div>
+            <div class="app-rows">
+              <div class="app-row">
+                <strong>Re:Post</strong> <span class="meta">iOS·Android / 평점 4.8 (5)</span><br />
+                5년 다이어리, 히트맵·태그·다국어(i18next, AI 번역 보조)·백업
+              </div>
+              <div class="app-row">
+                <strong>Scoreboard</strong> <span class="meta">iOS·Android / 평점 5.0 (3)</span><br />
+                Firebase 기반 기기 간 경기 점수 실시간 동기화
+              </div>
+              <div class="app-row">
+                <strong>memone</strong> <span class="meta">iOS·Android / AI 노트 그래프</span><br />
+                Skia 단일 캔버스 + <code>d3-force</code>, BYOK AI 호출
+              </div>
+              <div class="app-row">
+                <strong>ooring (우링)</strong> <span class="meta">iOS·Android / 가사 공유</span><br />
+                FCM 푸시, 초대 공간 공유, Paperclip 실험 적용
+              </div>
+            </div>
+            <ul class="points">
+              <li><strong>Re:Post 상태 정합성:</strong> 편집 직후 날짜 이동 시 이전 저장 응답이 새 화면을 덮는 문제를 저장 대상 날짜 분리와 날짜별 Promise 직렬화로 해결.</li>
+              <li><strong>Scoreboard 진영 교체 버그:</strong> <code>is_swapped</code> 화면 교체 후 이전 팀을 참조하던 터치 핸들러를 <code>ref</code> 기반 최신 <code>side</code> 참조로 수정.</li>
+              <li><strong>memone 그래프 성능:</strong> 개별 뷰 렌더링 대신 Skia 단일 캔버스에 노드·간선을 그리고 일정 배율 이상에서만 텍스트 뷰를 노출하도록 전환.</li>
+              <li><strong>Paperclip 멀티 에이전트 실험 (<code>ooring</code>):</strong> 6개 에이전트(CEO·CTO·PM·UX·QA·Secretary)로 PRD→UI→MVP→QA→EAS Build까지 4일간 37개 이슈 수행. 하트비트 맥락 유실·외부 설정 블로킹 한계를 회고해 스터디 발표 (<a href="https://42inshin.github.io/htmlViewer/?url=https%3A%2F%2Fgithub.com%2FMODACLAB-4th-AI-Agentic-Programming%2FC-AI-Agent-Study%2Fblob%2Fmain%2Fweek2%2Fmaterials%2F%25EC%258B%25A0%25EC%259D%25B8%25ED%2598%25B8_2%25EC%25A3%25BC%25EC%25B0%25A8_%25EA%25B3%25B5%25EC%259C%25A0%25EC%259E%2590%25EB%25A3%258C%2Fpaperclip_intro.html" target="_blank" rel="noopener noreferrer">발표 자료</a>).</li>
+              <li><strong>기타 출시 앱:</strong> 북극성(원격 추천 API 실패·필드 누락 시 로컬 규칙 초안 폴백), HaruColor(활성·포커스 시에만 5초 주기 샘플링, 앱 업데이트 후 깨진 절대 URI를 <code>documentDirectory</code> 기준 복구), Pomotime(iOS·Android, 종료 시각 저장으로 백그라운드 복귀 시 시간 드리프트 보정).</li>
+            </ul>
+            <div class="stack">React Native (Expo) / TypeScript / SQLite / Firebase / Skia / Paperclip / Claude Code / Codex / Gemini / EAS</div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer>
+      <span>신인호 · Frontend Engineer</span>
+      <span>1 / 2</span>
+    </footer>
+  </main>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <main class="page">
+    <div class="content">
+      <section>
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">KickTube</div>
+            <div>Smilegate Dev Camp (5명)</div>
+            <div class="num">2025.01 – 2025.04</div>
+            <a href="https://github.com/sgdevcamp2025/kickzo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div>
+            <div class="main-head">실시간 유튜브 동시 시청·채팅 플랫폼 (전체 이슈 138건 중 32건 주도)</div>
+            <ul class="points">
+              <li><strong>FE 구조·핵심 기능 (17건):</strong> 레이아웃·공통 컴포넌트·Home·인증 UI부터 <strong>메인 WebSocket 연결</strong>, 방·친구·초대·프로필 API 연동, 썸네일 반응형, S3 PreSigned URL 업로드까지 직접 구현. 렌더링 개선 및 폴더 구조·컴포넌트 리팩토링 주도.</li>
+              <li><strong>BE 인증·유저 서버 (NestJS):</strong> <strong>인증 서버와 유저 서버</strong>를 직접 구현하고, Kong Gateway JWT 검증→Upstream 헤더 전달 구조와 Swagger·v2 대비 Header 기반 API 버저닝으로 FE·BE 연동 병목 해소.</li>
+              <li><strong>모니터링, CI, DX:</strong> Sentry <code>local/prod</code> 분리·웹훅 알림, <code>src/frontend/**</code> 경로 트리거·<code>pnpm --frozen-lockfile</code> Lint·Build CI 구축. Docker Compose <code>include</code> 통합, <code>make mock</code> 분리, Redis Insight, M4 Dockerfile 대응 및 협업 컨벤션 정비.</li>
+            </ul>
+            <div class="stack">React / TypeScript / NestJS / Redis / MySQL / Docker Compose / Kong / Sentry / GitHub Actions</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">공유일기</div>
+            <div>Team 좋은사이 (7명 · 팀장)</div>
+            <div class="num">2023.04 – 2024.07</div>
+            <div>누적 다운로드 4.53K</div>
+            <a href="https://apps.apple.com/kr/app/%EA%B3%B5%EC%9C%A0%EC%9D%BC%EA%B8%B0/id6474495000" target="_blank" rel="noopener noreferrer">App Store</a>
+          </div>
+          <div>
+            <div class="main-head">함께 쓰는 공유 일기 iOS 앱 출시 및 운영 (전체 이슈 181건 중 62건 주도 · 119회 회의)</div>
+            <ul class="points">
+              <li><strong>성능·안정성:</strong> 이미지 리사이징·캐싱, 스켈레톤 UI, 스크롤 연동 타이틀, 초대 시트 덜커덩 버그 해결. 전역 <code>Path</code>·뒤로가기 제스처 오류, 프로필 조회 실패 시 자동 로그아웃, 삭제 후 선택 상태 잔존 버그 수정.</li>
+              <li><strong>제품·운영 리딩:</strong> QR 코드 초대 및 만료시간, 유저 차단 필터링, VOC·탈퇴 사유 수집 기능 구현. 저장소·프로비저닝 세팅부터 주 2회 회의로 출시 및 운영 주도 (팀 내 PR 코드 리뷰 활발히 수행).</li>
+            </ul>
+            <div class="stack">Swift / SwiftUI / Alamofire / Kingfisher / Firebase Messaging / Figma</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">24HANE</div>
+            <div>42Seoul</div>
+            <div class="num">2023.02 – 2023.03</div>
+            <div>Web MAU 500+</div>
+            <div>과기정통부 장관상</div>
+            <a href="https://github.com/innovationacademy-kr/24hane-frontend" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div>
+            <div class="main-head">42서울 출입 기록 서비스 Vue 3 전면 리뉴얼 (Lighthouse 데스크톱 성능 100점)</div>
+            <ul class="points">
+              <li><strong>전면 신규 구축:</strong> 기존 <code>42 checkin</code> 코드를 재사용하지 않고 직원·학생과 공동 기획해 디자인·Web 프론트엔드를 Vue 3로 단독 구현. 출입 로그 조회, 출입증 재발급, 메타태그·OG·HTML5 시맨틱 마크업, PWA·GA4 적용.</li>
+              <li><strong>캐싱 트레이드오프·구조적 장애 해결:</strong> 백엔드 성능 개선 뒤 오히려 정합성 오류의 원인이 된 과도한 <code>perMonth</code> 캐싱을 제거하고 목적별 API로 복귀. <code>/auth</code> 간헐적 500에서 로그인을 차단하던 이중 가드 제거, 운영 도메인 쿠키 미삭제, iOS Safari 주소표시줄 대응 등 13개 이슈 해결.</li>
+            </ul>
+            <div class="stack">Vue 3 / TypeScript / Pinia / Vite / PWA / GA4</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="side">
+            <div class="side-title">Cabi</div>
+            <div>42Seoul (10명)</div>
+            <div class="num">2022.12 – 2023.04</div>
+            <div>평균 MAU 1,000+</div>
+            <a href="https://github.com/innovationacademy-kr/Cabi" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div>
+            <div class="main-head">42서울 사물함 대여 관리 서비스 클라이언트·백오피스 개발</div>
+            <ul class="points">
+              <li><strong>클라이언트와 백오피스 구현:</strong> 반응형 웹, 메타태그, OG, HTML5 시맨틱 마크업, 디바운싱 통합 검색, PWA와 GA4 적용.</li>
+              <li><strong>코드 리뷰와 팀 온보딩 주도:</strong> 팀 내 PR 코드 리뷰에 가장 활발히 참여하며 온보딩 문서와 컨벤션 정비 주도. 2022 학장상 수상 (후속 시즌 팀 최우수상과 장관상은 24HANE 중복 제한으로 제외).</li>
+            </ul>
+            <div class="stack">React / TypeScript / Recoil / PWA / GA4</div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>기술 스택</h2>
+        <dl class="skills">
+          <dt>Frontend</dt>
+          <dd>TypeScript, React, Vue 3, Next.js (Ops), Zustand, TanStack Query, Pinia, Recoil, Vite, RealGrid, MUI, styled-components, i18next, HTML5, Semantic Markup, Open Graph, PWA, d3-force</dd>
+          <dt>Mobile</dt>
+          <dd>React Native (Expo), SQLite, Firebase (Sync / FCM), Swift, SwiftUI, Alamofire, EAS Build</dd>
+          <dt>Backend / Infra</dt>
+          <dd>NestJS, MySQL, Redis, Docker Compose, Kong API Gateway, GitHub Actions, Sentry, S3 PreSigned URL, WebSocket</dd>
+          <dt>AI / Tooling</dt>
+          <dd>Claude Code, Codex, Gemini, Paperclip, Chrome Extension, Figma, Jira, Confluence, Slack, GA4</dd>
+        </dl>
+      </section>
+
+      <div class="bottom-grid">
+        <section>
+          <h2>수상 및 자격증</h2>
+          <ul class="plain-list">
+            <li><span><strong>대상</strong> · 스마일게이트 해커톤</span><span class="dt">2025.08</span></li>
+            <li><span><strong>과학기술정보통신부 장관상</strong> · INNO-CON (24HANE)</span><span class="dt">2023.10</span></li>
+            <li><span><strong>이노베이션아카데미 학장상</strong> · INNO-CON (Cabi)</span><span class="dt">2022.12</span></li>
+            <li><span>SQL 개발자 (SQLD)</span><span class="dt">2025.06</span></li>
+            <li><span>웹디자인기능사</span><span class="dt">2019.12</span></li>
+            <li><span>컴퓨터그래픽스운용기능사</span><span class="dt">2019.12</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>교육 및 학력</h2>
+          <ul class="plain-list">
+            <li>
+              <span>
+                <strong>Smilegate Dev Camp</strong> 수료 (기수장)
+                <span class="sub-detail">MSA·협업 프로젝트 기반 풀스택 집중 과정</span>
+              </span>
+              <span class="dt">2024.12 – 2025.02</span>
+            </li>
+            <li>
+              <span>
+                <strong>42서울</strong> 공통과정(Inner Circle) 수료
+                <span class="sub-detail">C/C++, OS, 네트워크, 동료평가 기반 학습</span>
+              </span>
+              <span class="dt">2020.10 – 2022.10</span>
+            </li>
+            <li>
+              <span><strong>부산대학교</strong> 대기환경과학과 학사</span>
+              <span class="dt">2009.03 – 2016.02</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span>신인호 · Frontend Engineer</span>
+      <span>2 / 2</span>
+    </footer>
+  </main>
+
+</body>
+</html>
